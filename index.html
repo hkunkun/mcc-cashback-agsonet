@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Tra cứu hoàn tiền thẻ tín dụng theo MCC - Find the best credit card cashback by MCC code">
+    <meta name="theme-color" content="#1a1a2e">
+    <title>MCC Cashback Lookup | Tra cứu hoàn tiền</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="logo" data-i18n="app_title">Tra cứu Cashback</h1>
+                <button class="lang-toggle" id="langToggle" aria-label="Switch language">
+                    <span class="lang-current">VI</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <main class="main">
+            <div class="search-container">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        class="search-input" 
+                        placeholder="Nhập mã MCC hoặc tên merchant..."
+                        data-i18n-placeholder="search_placeholder"
+                        autocomplete="off"
+                    >
+                    <button class="search-clear" id="searchClear" aria-label="Clear search">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 6L6 18M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <p class="search-hint" data-i18n="search_hint">Ví dụ: 5411, Grab, nhà hàng...</p>
+            </div>
+
+            <!-- Loading State -->
+            <div class="loading" id="loadingState">
+                <div class="loading-spinner"></div>
+                <p data-i18n="loading">Đang tải dữ liệu...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state hidden" id="errorState">
+                <svg class="error-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 8v4M12 16h.01"></path>
+                </svg>
+                <p data-i18n="error_loading">Không thể tải dữ liệu. Vui lòng thử lại.</p>
+                <button class="btn-retry" id="retryBtn" data-i18n="retry">Thử lại</button>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state hidden" id="emptyState">
+                <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 7v4a1 1 0 001 1h3m10-5v4a1 1 0 01-1 1h-3m-4 0v5a1 1 0 001 1h2a1 1 0 001-1v-5"></path>
+                    <rect x="7" y="5" width="10" height="6" rx="1"></rect>
+                </svg>
+                <p data-i18n="empty_search">Nhập từ khóa để tìm kiếm thẻ cashback phù hợp</p>
+            </div>
+
+            <!-- No Results State -->
+            <div class="no-results hidden" id="noResultsState">
+                <svg class="no-results-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                    <path d="M8 8l6 6M14 8l-6 6"></path>
+                </svg>
+                <p data-i18n="no_results">Không tìm thấy kết quả phù hợp</p>
+            </div>
+
+            <!-- Results -->
+            <div class="results hidden" id="resultsContainer">
+                <div class="results-header">
+                    <span class="results-count" id="resultsCount"></span>
+                    <span class="results-category" id="resultsCategory"></span>
+                </div>
+                <div class="cards-list" id="cardsList">
+                    <!-- Card items will be inserted here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p data-i18n="footer_text">Dữ liệu được cập nhật từ Google Sheets</p>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/mcc-database.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/sheets.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
